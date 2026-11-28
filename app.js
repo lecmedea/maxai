@@ -145,7 +145,11 @@ function syncBridge() {
   if (!startSeen) {
     startSeen = true;
     const start = bridge.initDataUnsafe && bridge.initDataUnsafe.start_param;
-    if (start && byId.has(start) && (location.hash === '' || location.hash === '#/')) go(`#/app/${start}`);
+    const sections = {profile:'#/profile',favorites:'#/favorites',text:'#/text',image:'#/studio/image',video:'#/studio/video',audio:'#/studio/audio',trends:'#/trends',school:'#/school',knowledge:'#/knowledge'};
+    if (start && (location.hash === '' || location.hash === '#/')) {
+      if (byId.has(start)) go(`#/app/${start}`);
+      else if (sections[start]) go(sections[start]);
+    }
   }
   if (bridge.BackButton && !backWired) {
     bridge.BackButton.onClick(goUp);
